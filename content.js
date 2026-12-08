@@ -146,9 +146,19 @@
         e.stopPropagation();
         targetFactor = parseFloat(opt.dataset.val);
         enabled = true;
-              if (typeof chrome !== "undefined" && chrome.storage && chrome.storage.local) {
-        chrome.storage.local.set({ boostFactor: targetFactor, enabled: true });
-      }
+               try {
+          if (typeof chrome !== "undefined" && chrome.storage && chrome.storage.local) {
+            chrome.storage.local.set({ boostFactor: targetFactor, enabled: true }, () => {
+              // Эта функция обратного вызова нужна, чтобы Chrome не ругался на "unchecked runtime.lastError"
+              if (chrome.runtime.lastError) {
+                console.warn("[Booster] Ошибка сохранения:", chrome.runtime.lastError);
+              }
+            });
+          }
+        } catch (err) {
+          // Игнорируем ошибку, если API недоступно
+        }
+
         applyGain();
         
         const wrapper = document.querySelector(".ytp-booster-wrapper");
