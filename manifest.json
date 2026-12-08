@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Sound Boost x5",
+  "version": "2.0",
+  "description": "Усиление звука на YouTube до 5x с защитой от искажений и запоминанием настроек.",
+
+  "icons": {
+    "128": "icon.png"
+  },
+
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "YouTube Sound Boost x5",
+    "default_icon": "icon.png"
+  },
+
+  "permissions": [ "storage", "activeTab", "scripting" ],
+  "host_permissions": [ "*://*.youtube.com/*" ],
+
+  "content_scripts": [
+    {
+      "matches": [ "*://*.youtube.com/*" ],
+      "js": [ "content.js" ],
+      "run_at": "document_idle"
+    }
+  ],
+
+  "background": {
+    "service_worker": "background.js"
+  }
+}
