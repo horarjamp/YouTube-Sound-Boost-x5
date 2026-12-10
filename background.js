@@ -6,3 +6,7 @@ chrome.runtime.onInstalled.addListener(() => {
     }
   });
 });
+
+chrome.runtime.onStartup.addListener(() => {
+  chrome.storage.local.set({ boostFactor: 1.0, enabled: true });
+});
